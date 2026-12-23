@@ -12,17 +12,19 @@ const project = new cdk.JsiiProject({
   defaultReleaseBranch: 'main',
   jsiiVersion: '5.9.60',
   peerDeps: [
-    'projen@>=0.104.31 <1.0.0',
+    'projen@>=0.105.42 <1.0.0',
     'constructs@^10.8.1',
     'projen-pipelines@>=0.3.27',
   ],
   devDeps: [
-    'projen@0.104.31',
+    'projen@0.105.42',
     'constructs@10.8.1',
     'projen-pipelines@0.3.27',
     'jsii-docgen@^10.12.9',
     'yaml',
   ],
+  // projen 0.105 depends on the ESM-only dax package
+  jestOptions: { jestVersion: '^30', experimentalVmModules: true },
   license: 'Apache-2.0',
   licensed: true,
   releaseToNpm: true,
