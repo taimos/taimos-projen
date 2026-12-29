@@ -7,6 +7,9 @@ on:
       - opened
       - reopened
       - ready_for_review
+      - edited
+    branches:
+      - main
 jobs:
   enableAutoQueue:
     name: "Set AutoQueue on PR #${{ github.event.number }}"
@@ -14,12 +17,19 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
+    if: (github.event.action != 'edited' || github.event.changes.base)
     steps:
+      - name: Check GitHub App credentials
+        id: check_github_app_credentials
+        env:
+          HAS_CLIENT_ID: ${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
+        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
+        shell: bash
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@v3.2.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
-          app-id: ${{ secrets.PROJEN_APP_ID }}
+          client-id: ${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
           private-key: ${{ secrets.PROJEN_APP_PRIVATE_KEY }}
       - id: auto-queue-pr
         env:
