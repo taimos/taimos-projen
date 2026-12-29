@@ -14,12 +14,12 @@ const project = new cdk.JsiiProject({
   peerDeps: [
     'projen@>=0.104.31 <1.0.0',
     'constructs@^10.8.1',
-    'projen-pipelines@>=0.3.27',
+    'projen-pipelines@>=0.3.29',
   ],
   devDeps: [
     'projen@0.104.31',
     'constructs@10.8.1',
-    'projen-pipelines@0.3.27',
+    'projen-pipelines@0.3.29',
     'jsii-docgen@^10.12.9',
     'yaml',
   ],
