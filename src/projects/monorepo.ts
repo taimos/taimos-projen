@@ -210,6 +210,15 @@ export interface MonorepoProjectOptions extends typescript.TypeScriptProjectOpti
   readonly defaultApprovers?: string[];
 
   /**
+   * The GitHub usernames assigned to PRs opened by bots. PRs opened by humans
+   * are never assigned. Set to an empty list to disable.
+   * Only used when `assignApprover` is enabled.
+   *
+   * @default ['hoegerma', 'hoegertn']
+   */
+  readonly botAssignees?: string[];
+
+  /**
    * Whether the unified build workflow also runs a separate `pnpm -r run test`
    * step.
    *
@@ -445,6 +454,7 @@ export class MonorepoProject extends typescript.TypeScriptProject {
           { author: 'hoegerma', approvers: ['hoegertn'] },
         ],
         defaultApprovers: options.defaultApprovers ?? ['hoegertn', 'hoegerma'],
+        botAssignees: options.botAssignees ?? ['hoegerma', 'hoegertn'],
       });
     }
 

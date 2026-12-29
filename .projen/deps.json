@@ -7,6 +7,7 @@
     },
     {
       "name": "@types/jest",
+      "version": "^30",
       "type": "build"
     },
     {
@@ -47,12 +48,13 @@
       "type": "build"
     },
     {
-      "name": "jest",
+      "name": "jest-junit",
+      "version": "^17",
       "type": "build"
     },
     {
-      "name": "jest-junit",
-      "version": "^17",
+      "name": "jest",
+      "version": "^30",
       "type": "build"
     },
     {
@@ -70,12 +72,12 @@
     },
     {
       "name": "jsii-rosetta",
-      "version": "5.9.60",
+      "version": "5.9.67",
       "type": "build"
     },
     {
       "name": "jsii",
-      "version": "5.9.60",
+      "version": "5.9.67",
       "type": "build"
     },
     {
@@ -84,11 +86,12 @@
     },
     {
       "name": "projen-pipelines",
-      "version": "0.3.27",
+      "version": "0.3.29",
       "type": "build"
     },
     {
       "name": "ts-jest",
+      "version": "^29",
       "type": "build"
     },
     {
@@ -106,12 +109,12 @@
     },
     {
       "name": "projen-pipelines",
-      "version": ">=0.3.27",
+      "version": ">=0.3.29",
       "type": "peer"
     },
     {
       "name": "projen",
-      "version": ">=0.104.31 <1.0.0",
+      "version": ">=0.105.46 <1.0.0",
       "type": "peer"
     }
   ],
