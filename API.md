@@ -13861,6 +13861,7 @@ const monorepoProjectOptions: MonorepoProjectOptions = { ... }
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.amplifyDeployOptions">amplifyDeployOptions</a></code> | <code><a href="#@taimos/projen.GitHubAmplifyDeployOptions">GitHubAmplifyDeployOptions</a></code> | Drive Amplify Hosting builds from GitHub Actions instead of Amplify's own auto-build, so an app only rebuilds when the packages it is built from actually changed (see `GitHubAmplifyDeploy`). |
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.approverMapping">approverMapping</a></code> | <code><a href="#@taimos/projen.MonorepoApproverMapping">MonorepoApproverMapping</a>[]</code> | Author-to-approvers routing for the PR approver assignment. |
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.assignApprover">assignApprover</a></code> | <code>boolean</code> | Whether to assign PR approvers via `GitHubAssignApprover`. |
+| <code><a href="#@taimos/projen.MonorepoProjectOptions.property.botAssignees">botAssignees</a></code> | <code>string[]</code> | The GitHub usernames assigned to PRs opened by bots. |
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.cdkServerless">cdkServerless</a></code> | <code>boolean</code> | Whether to add `cdk-serverless` as a workspace dev dependency. |
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.defaultApprovers">defaultApprovers</a></code> | <code>string[]</code> | Approvers assigned when no author-specific mapping matches. |
 | <code><a href="#@taimos/projen.MonorepoProjectOptions.property.gitHooks">gitHooks</a></code> | <code>boolean</code> | Whether to add local git hooks managed by Lefthook: a `lefthook.yml`, a root `prepare` script and a pinned `lefthook` devDependency (see `GitHooks`). |
@@ -16287,6 +16288,23 @@ public readonly assignApprover: boolean;
 - *Default:* true
 
 Whether to assign PR approvers via `GitHubAssignApprover`.
+
+---
+
+##### `botAssignees`<sup>Optional</sup> <a name="botAssignees" id="@taimos/projen.MonorepoProjectOptions.property.botAssignees"></a>
+
+```typescript
+public readonly botAssignees: string[];
+```
+
+- *Type:* string[]
+- *Default:* ['hoegerma', 'hoegertn']
+
+The GitHub usernames assigned to PRs opened by bots.
+
+PRs opened by humans
+are never assigned. Set to an empty list to disable.
+Only used when `assignApprover` is enabled.
 
 ---
 

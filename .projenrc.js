@@ -10,16 +10,16 @@ const project = new cdk.JsiiProject({
   repository: 'https://github.com/taimos/taimos-projen.git',
   packageManager: javascript.NodePackageManager.NPM,
   defaultReleaseBranch: 'main',
-  jsiiVersion: '5.9.60',
+  jsiiVersion: '5.9.67',
   peerDeps: [
-    'projen@>=0.105.42 <1.0.0',
+    'projen@>=0.105.48 <1.0.0',
     'constructs@^10.8.1',
-    'projen-pipelines@>=0.3.27',
+    'projen-pipelines@>=0.3.29',
   ],
   devDeps: [
-    'projen@0.105.42',
+    'projen@0.105.48',
     'constructs@10.8.1',
-    'projen-pipelines@0.3.27',
+    'projen-pipelines@0.3.29',
     'jsii-docgen@^10.12.9',
     'yaml',
   ],
@@ -37,6 +37,8 @@ const project = new cdk.JsiiProject({
   githubOptions: {
     projenCredentials: github.GithubCredentials.fromApp(),
     pullRequestLintOptions: {
+      // GitHub blocks pull_request_target in public repos by default
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
       semanticTitleOptions: { types: ['feat', 'fix', 'chore', 'docs', 'ci', 'spec'] },
     },
     mergeQueue: true,
