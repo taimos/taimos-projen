@@ -52,7 +52,7 @@
     "jsii-docgen": "^10.12.9",
     "jsii-pacmak": "^1.145.0",
     "jsii-rosetta": "5.9.67",
-    "projen": "0.105.46",
+    "projen": "0.105.48",
     "projen-pipelines": "0.3.29",
     "ts-jest": "^29",
     "typescript": "^5.9.3",
@@ -60,7 +60,7 @@
   },
   "peerDependencies": {
     "constructs": "^10.8.1",
-    "projen": ">=0.105.46 <1.0.0",
+    "projen": ">=0.105.48 <1.0.0",
     "projen-pipelines": ">=0.3.29"
   },
   "devEngines": {

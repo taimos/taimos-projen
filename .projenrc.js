@@ -12,12 +12,12 @@ const project = new cdk.JsiiProject({
   defaultReleaseBranch: 'main',
   jsiiVersion: '5.9.67',
   peerDeps: [
-    'projen@>=0.105.46 <1.0.0',
+    'projen@>=0.105.48 <1.0.0',
     'constructs@^10.8.1',
     'projen-pipelines@>=0.3.29',
   ],
   devDeps: [
-    'projen@0.105.46',
+    'projen@0.105.48',
     'constructs@10.8.1',
     'projen-pipelines@0.3.29',
     'jsii-docgen@^10.12.9',
